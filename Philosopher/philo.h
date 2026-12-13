@@ -6,7 +6,7 @@
 /*   By: kai <kai@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/06 00:28:39 by kai               #+#    #+#             */
-/*   Updated: 2026/12/13 19:49:27 by kai              ###   ########.fr       */
+/*   Updated: 2026/12/14 01:36:30 by kai              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,5 +61,19 @@ struct					s_data
 	int					meal_ready;
 	int					stop_ready;
 };
+
+/*init.c*/
+int		init_data(t_data * data, int argc, char **argv);
+void	free_data(t_data	*data);
+
+/*routine.c*/
+
+/*monitor.c*/
+
+/*utils.c*/
+long 	ft_atol(const char *str);
+long    get_time_ms(void);
+void 	ft_usleep(long ms, t_data  *data);
+void    print_status(t_philo *philo, char *msg);
 
 #endif

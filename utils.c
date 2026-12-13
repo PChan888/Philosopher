@@ -6,13 +6,13 @@
 /*   By: kai <kai@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 07:24:03 by kai               #+#    #+#             */
-/*   Updated: 2026/12/14 01:23:25 by kai              ###   ########.fr       */
+/*   Updated: 2026/12/14 01:35:55 by kai              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-int ft_atol(const char *str)
+long    ft_atol(const char *str)
 {
     long n;
     int i;
@@ -36,7 +36,7 @@ long    get_time_ms(void)
     return ((tv.tv_sec * 1000) + (tv.tv_usec / 1000));
 }
 
-void ft_usleep(long ms, t_data  *data)
+void    ft_usleep(long ms, t_data  *data)
 {
     long    end;
 

@@ -110,22 +110,27 @@ Comfortable timings such as `5 800 200 200` are fine.
 
 ## AI usage
 
-I worked together with AI: the structure, the threads, the mutexes and the
-philosopher and monitor logic. I used Claude (Anthropic) as a reviewer and
-assistant, for:
+I used Claude (Anthropic) as an assistant on this project. It wrote the
+first version of the code (the backup I started from) and I took it from
+there. Claude's part:
 
-- **Norm:** reformatting to pass `norminette` (tabs for indentation,
-  spacing, `return ;`, declaration alignment, prototype alignment in
-  `philo.h`).
-- **Proofreading and bug finding:** reading the code and pointing out
-  mistakes, such as (`philos`/`philo`,
-  `meal_eaten`/`meals_eaten`, `init_fork`/`init_forks`,
-  `free_fork`/`free_forks`).
-- **Testing:** compiling and running test cases, plus Valgrind and
-  ThreadSanitizer runs.
-- **This README:** drafted by Claude using eariler readme draft and checked by me 
+- **First version:** the initial structure and code in my backup copy.
+- **Norm:** reformatting to pass `norminette` (tabs, spacing, declaration
+  and prototype alignment).
+- **Proofreading:** pointing out mistakes and mismatched names between files
+  (`philos`/`philo`, `meal_eaten`/`meals_eaten`, `init_fork`/`init_forks`,
+  `free_fork`/`free_forks`), and running test cases, Valgrind and
+  ThreadSanitizer.
+- **This README:** drafted by Claude, then edited by me.
 
-Claude did not design the algorithm. Everything it suggested was reviewed
-and tested by me before I kept it.
+My part:
 
-<!-- kai: edit the last sentence and add anything you want to say about what you learned -->
+- Reworked the code to make it my own and to understand it, including the
+  lock-ready flags (`print_ready`, `meal_ready`, `stop_ready`) in `init.c`.
+- Fixed the algorithm.
+- Changed `ft_atol` to use `INT_MAX` for the overflow check.
+- Tested other ideas (such as a smarter thinking delay) and removed them
+  where they did not help.
+- Tested the final program myself.
+
+<!-- kai: add a line about what you learned if you want -->

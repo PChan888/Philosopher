@@ -12,49 +12,48 @@
 
 #include "philo.h"
 
-long    ft_atol(const char *str)
+long	ft_atol(const char *str)
 {
-    long n;
-    int i;
+	long	n;
+	int		i;
 
-    n = 0;
-    i = 0;
-    while (str[i] >= '0' || str[i] <= '9')
-    {
-        n = n * 10 + (str[i] - '0');
-        if (n > INT_MAX)
-            return ((long)INT_MAX +1);
-    }
-    return (n);
+	n = 0;
+	i = 0;
+	while (str[i] >= '0' || str[i] <= '9')
+	{
+		n = n * 10 + (str[i] - '0');
+		if (n > INT_MAX)
+			return ((long)INT_MAX + 1);
+	}
+	return (n);
 }
 
-long    get_time_ms(void)
+long	get_time_ms(void)
 {
-    struct timeval tv;
+	struct timeval	tv;
 
-    gettimeofday(&tv, NULL);
-    return ((tv.tv_sec * 1000) + (tv.tv_usec / 1000));
+	gettimeofday(&tv, NULL);
+	return ((tv.tv_sec * 1000) + (tv.tv_usec / 1000));
 }
 
-void    ft_usleep(long ms, t_data  *data)
+void	ft_usleep(long ms, t_data *data)
 {
-    long    end;
+	long	end;
 
-    end = get_time_ms() + ms;
-    while (get_time_ms() < end)
-    {
-        if (has_stopped(data))
-            return;
-        usleep(200);
-    }
-    
+	end = get_time_ms() + ms;
+	while (get_time_ms() < end)
+	{
+		if (has_stopped(data))
+			return ;
+		usleep(200);
+	}
 }
 
-void    print_status(t_philo *philo, char *msg)
+void	print_status(t_philo *philo, char *msg)
 {
-    pthread_mutex_lock(&philo->data->print_lock);
-    if (!has_stopped(philo->data))
-        printf("%ld %d %s\n", get_time_ms() - philo->data->start_time,
-            philo->id, msg);
-    pthread_mutex_unlock(&philo->data->print_lock);
+	pthread_mutex_lock(&philo->data->print_lock);
+	if (!has_stopped(philo->data))
+		printf("%ld %d %s\n", get_time_ms() - philo->data->start_time,
+			philo->id, msg);
+	pthread_mutex_unlock(&philo->data->print_lock);
 }

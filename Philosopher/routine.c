@@ -12,40 +12,40 @@
 
 #include "philo.h"
 
-static void *lone_philo(t_philo *philo)
+static void	*lone_philo(t_philo *philo)
 {
-    pthread_mutex_lock(philo->left_fork);
-    print_status(philo, "has taken a fork");
-    ft_usleep(philo->data->time_to_die + 10, philo->data);
-    pthread_mutex_unlock(philo->left_fork);
-    return (NULL);
+	pthread_mutex_lock(philo->left_fork);
+	print_status(philo, "has taken a fork");
+	ft_usleep(philo->data->time_to_die + 10, philo->data);
+	pthread_mutex_unlock(philo->left_fork);
+	return (NULL);
 }
 
-static void take_forks(t_philo *philo)
+static void	take_forks(t_philo *philo)
 {
-    pthread_mutex_t *first;
-    pthread_mutex_t *second;
+	pthread_mutex_t	*first;
+	pthread_mutex_t	*second;
 
-    first = philo->left_fork;
-    second = philo->right_fork;
-    if (philo->id % 2 == 0)
-    {
-        first = philo->right_fork;
-        second = philo->left_fork;
-    }
-    pthread_mutex_lock(first);
-    print_status(philo, "has taken a fork");
+	first = philo->left_fork;
+	second = philo->right_fork;
+	if (philo->id % 2 == 0)
+	{
+		first = philo->right_fork;
+		second = philo->left_fork;
+	}
+	pthread_mutex_lock(first);
+	print_status(philo, "has taken a fork");
 	pthread_mutex_lock(second);
 	print_status(philo, "has taken a fork");
 }
 
-static void eat_meal(t_philo *philo)
+static void	eat_meal(t_philo *philo)
 {
-    pthread_mutex_lock(&philo->data->meal_lock);
-    philo->last_meal = get_time_ms();
-    philo->meals_eaten++;
-    pthread_mutex_unlock(&philo->data->meal_lock);
-    print_status(philo, "is eating");
+	pthread_mutex_lock(&philo->data->meal_lock);
+	philo->last_meal = get_time_ms();
+	philo->meals_eaten++;
+	pthread_mutex_unlock(&philo->data->meal_lock);
+	print_status(philo, "is eating");
 	ft_usleep(philo->data->time_to_eat, philo->data);
 	pthread_mutex_unlock(philo->left_fork);
 	pthread_mutex_unlock(philo->right_fork);

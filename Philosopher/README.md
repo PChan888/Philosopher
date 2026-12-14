@@ -112,10 +112,9 @@ Comfortable timings such as `5 800 200 200` are fine.
 ## AI usage
 
 I used Claude (Anthropic) as an assistant on this project. It wrote the
-first version of the code (a frame work with numerous errors) and I took it from
+first version of the code (a frame work with several errors) and I took it from
 there. Claude's part:
 
-- **First version:** the initial structure and code in my backup copy.
 - **Norm:** reformatting to pass `norminette` (tabs, spacing, declaration
   and prototype alignment).
 - **Proofreading:** pointing out mistakes and mismatched names between files
@@ -126,8 +125,10 @@ there. Claude's part:
 
 My part:
 
-- Fixed and reworked the code to make it my own and to understand it, including the
-  lock-ready flags (`print_ready`, `meal_ready`, `stop_ready`) in `init.c`.
+- Fixed and reworked the code so I understand it and it is mine. The
+  initialisation and freeing in `init.c` were broken, so I fixed them,
+  including the lock-ready flags (`print_ready`, `meal_ready`,
+  `stop_ready`) so `free_data` only destroys mutexes that were created.
 - Fixed the algorithm.
 - Changed `ft_atol` to use `INT_MAX` for the overflow check.
 - Tested other ideas (such as a smarter thinking delay) and removed them

@@ -93,8 +93,7 @@ No message is printed after a death.
 
 ## Testing
 
-Checked with norminette, `-Wall -Wextra -Werror`, Valgrind (no leaks or
-errors) and ThreadSanitizer (no data race reports). Passing cases include
+Checked with norminette and `-Wall -Wextra -Werror`. Test cases include
 `1 800 200 200`, `5 800 200 200`, `4 410 200 200`, `2 800 200 200`,
 `199 800 200 200` and meal-count runs, plus `4 310 200 100` dying correctly.
 

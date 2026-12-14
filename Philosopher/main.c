@@ -6,7 +6,7 @@
 /*   By: kai <kai@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:24:53 by kai               #+#    #+#             */
-/*   Updated: 2026/12/14 19:00:40 by kai              ###   ########.fr       */
+/*   Updated: 2026/12/14 19:14:34 by kai              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,8 @@ static int	check_args(int argc, char **argv)
 	i = 1;
 	while (i < argc)
 	{
-		if (!is_number(argv[i]) || ft_atol(argv[i]) > 2147483647)
+		if (!is_number(argv[i]) || ft_atol(argv[i]) > 2147483647
+			|| ft_atol(argv[i]) < 1)
 		{
 			printf("Error: invalid argument '%s'\n", argv[i]);
 			return (0);

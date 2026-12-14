@@ -137,3 +137,7 @@ My part:
 
 I learned how to work effectively with AI on this project, mainly by
 finding the balance between learning from it and relying on it too much.
+I also learned how to use mutexes 
+
+On the technical side, I learned why shared data needs mutexes, how
+deadlock happens and how the fork order avoids it.

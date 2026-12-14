@@ -69,9 +69,9 @@ static int  start_simulation(t_data *data)
     i = 0;
     	while (i < data->nb_philos)
 	{
-		data->philos[i].last_meal = data->start_time;
-		if (pthread_create(&data->philos[i].thread, NULL,
-				&routine, &data->philos[i]) != 0)
+		data->philo[i].last_meal = data->start_time;
+		if (pthread_create(&data->philo[i].thread, NULL,
+				&routine, &data->philo[i]) != 0)
 		{
 			set_stop(data);
 			join_philos(data, i);

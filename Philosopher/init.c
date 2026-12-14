@@ -19,7 +19,7 @@
 // I'll also need an variable to iterate through against the nb of philos
 // k
 
-static int	init_fork(t_data *data)
+static int	init_forks(t_data *data)
 {
 	int	i;
 
@@ -53,7 +53,7 @@ static int	init_philos(t_data *data)
 	while (i < data->nb_philos)
 	{
 		data->philo[i].id = i + 1;
-		data->philo[i].meal_eaten = 0;
+		data->philo[i].meals_eaten = 0;
 		data->philo[i].last_meal = 0;
 		data->philo[i].left_fork = &data->forks[i];
 		data->philo[i].right_fork = &data->forks[(i+1) % data->nb_philos];
@@ -63,7 +63,7 @@ static int	init_philos(t_data *data)
 	return (1);
 }
 
-void    free_fork(t_data *data)
+void    free_forks(t_data *data)
 {
     int i;
 

@@ -63,21 +63,21 @@ struct					s_data
 };
 
 /*init.c*/
-int	init_data(t_data *data, int argc, char **argv);
-void	free_data(t_data *data);
+int			init_data(t_data *data, int argc, char **argv);
+void		free_data(t_data *data);
 
 /*routine.c*/
-void	*routine(void *arg);
+void		*routine(void *arg);
 
 /*monitor.c*/
-void	monitor(t_data *data);
-int		has_stopped(t_data *data);
-void	set_stop(t_data *data);
+void		monitor(t_data *data);
+int			has_stopped(t_data *data);
+void		set_stop(t_data *data);
 
 /*utils.c*/
-long	ft_atol(const char *str);
-long	get_time_ms(void);
-void	ft_usleep(long ms, t_data *data);
-void	print_status(t_philo *philo, char *msg);
+long		ft_atol(const char *str);
+long		get_time_ms(void);
+void		ft_usleep(long ms, t_data *data);
+void		print_status(t_philo *philo, char *msg);
 
 #endif

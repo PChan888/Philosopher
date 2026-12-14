@@ -107,11 +107,12 @@ Comfortable timings such as `5 800 200 200` are fine.
 
 - `man pthread_create`, `pthread_mutex_lock`, `gettimeofday`, `usleep`
 - Dining philosophers problem (Dijkstra) and the 42 subject PDF
+- AI for questioning and understanding.
 
 ## AI usage
 
 I used Claude (Anthropic) as an assistant on this project. It wrote the
-first version of the code (the backup I started from) and I took it from
+first version of the code (a frame work with numerous errors) and I took it from
 there. Claude's part:
 
 - **First version:** the initial structure and code in my backup copy.
@@ -125,7 +126,7 @@ there. Claude's part:
 
 My part:
 
-- Reworked the code to make it my own and to understand it, including the
+- Fixed and reworked the code to make it my own and to understand it, including the
   lock-ready flags (`print_ready`, `meal_ready`, `stop_ready`) in `init.c`.
 - Fixed the algorithm.
 - Changed `ft_atol` to use `INT_MAX` for the overflow check.

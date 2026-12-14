@@ -6,7 +6,7 @@
 /*   By: kai <kai@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:24:53 by kai               #+#    #+#             */
-/*   Updated: 2026/12/14 18:47:50 by kai              ###   ########.fr       */
+/*   Updated: 2026/12/14 19:00:40 by kai              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ static int	check_args(int argc, char **argv)
 {
 	int	i;
 
-	if (argc != 5 || argc != 6)
+	if (argc != 5 && argc != 6)
 	{
 		printf("Usage: ./philo nb_philos t_die t_eat t_sleep [nb_meals]\n");
 		return (0);
@@ -41,10 +41,18 @@ static int	check_args(int argc, char **argv)
 	while (i < argc)
 	{
 		if (!is_number(argv[i]) || ft_atol(argv[i]) > 2147483647)
-			i++;
+		{
+			printf("Error: invalid argument '%s'\n", argv[i]);
+			return (0);
+		}	
+        i++;
 	}
 	if (ft_atol(argv[1]) < 1 || ft_atol(argv[1]) > 200)
-		return (1);
+	{
+		printf("Error: philosophers must be between 1 and 200\n");
+		return (0);
+	}
+    return (1);
 }
 
 static void	join_philos(t_data *data, int count)

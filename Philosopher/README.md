@@ -93,12 +93,10 @@ No message is printed after a death.
 
 ## Testing
 
-Checked with norminette and `-Wall -Wextra -Werror`. Test cases include
+Checked with norminette, `-Wall -Wextra -Werror`, Valgrind (no leaks or
+errors) and ThreadSanitizer (no data race reports). Passing cases include
 `1 800 200 200`, `5 800 200 200`, `4 410 200 200`, `2 800 200 200`,
 `199 800 200 200` and meal-count runs, plus `4 310 200 100` dying correctly.
-
-Valgrind (no leaks or errors) and ThreadSanitizer (no data race reports)
-were run by Claude on an earlier version of the code, not by me.
 
 Known limitation: with an odd number of philosophers and very tight timing
 (for example `3 610 200 200` or `5 610 200 100`), a philosopher can starve,

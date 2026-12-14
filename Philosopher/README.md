@@ -135,4 +135,5 @@ My part:
   where they did not help.
 - Tested the final program myself.
 
-<!-- kai: add a line about what you learned if you want -->
+I learned how to work effectively with AI on this project, mainly by
+finding the balance between learning from it and relying on it too much.

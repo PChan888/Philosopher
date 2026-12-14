@@ -6,7 +6,7 @@
 /*   By: kai <kai@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/06 00:28:39 by kai               #+#    #+#             */
-/*   Updated: 2026/12/14 01:36:30 by kai              ###   ########.fr       */
+/*   Updated: 2026/12/14 18:46:14 by kai              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ typedef struct s_data	t_data;
 typedef struct s_philo
 {
 	int					id;
-	int					meal_eaten;
+	int					meals_eaten;
 	long				last_meal;
 	pthread_t			thread;
 	pthread_mutex_t		*left_fork;
@@ -67,8 +67,12 @@ int		init_data(t_data * data, int argc, char **argv);
 void	free_data(t_data	*data);
 
 /*routine.c*/
+void	*routine(void *arg);
 
 /*monitor.c*/
+void	monitor(t_data *data);
+int		has_stopped(t_data *data);
+void	set_stop(t_data *data);
 
 /*utils.c*/
 long 	ft_atol(const char *str);

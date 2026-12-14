@@ -6,7 +6,7 @@
 /*   By: kai <kai@student.42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:24:53 by kai               #+#    #+#             */
-/*   Updated: 2026/12/12 18:08:53 by kai              ###   ########.fr       */
+/*   Updated: 2026/12/14 18:47:50 by kai              ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,13 +66,38 @@ static int  start_simulation(t_data *data)
     int i;
 
     data->start_time = get_time_ms();
-    i = 0; 
+    i = 0;
+    	while (i < data->nb_philos)
+	{
+		data->philos[i].last_meal = data->start_time;
+		if (pthread_create(&data->philos[i].thread, NULL,
+				&routine, &data->philos[i]) != 0)
+		{
+			set_stop(data);
+			join_philos(data, i);
+			return (0);
+		}
+		i++;
+	}
+	monitor(data);
+	join_philos(data, data->nb_philos);
+	return (1);
 }
 
 int main(int    argc, char **argv)
 {
-    t_data  data;
+	t_data	data;
 
-    
-
+	if (!check_args(argc, argv))
+		return (1);
+	if (!init_data(&data, argc, argv))
+		return (1);
+	if (!start_simulation(&data))
+	{
+		free_data(&data);
+		return (1);
+	}
+	free_data(&data);
+	return (0);
 }
+

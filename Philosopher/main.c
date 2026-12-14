@@ -44,15 +44,15 @@ static int	check_args(int argc, char **argv)
 		{
 			printf("Error: invalid argument '%s'\n", argv[i]);
 			return (0);
-		}	
-        i++;
+		}
+		i++;
 	}
 	if (ft_atol(argv[1]) < 1 || ft_atol(argv[1]) > 200)
 	{
 		printf("Error: philosophers must be between 1 and 200\n");
 		return (0);
 	}
-    return (1);
+	return (1);
 }
 
 static void	join_philos(t_data *data, int count)

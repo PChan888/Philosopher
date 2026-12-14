@@ -24,7 +24,7 @@ long	ft_atol(const char *str)
 		n = n * 10 + (str[i] - '0');
 		if (n > INT_MAX)
 			return ((long)INT_MAX + 1);
-        i++;
+		i++;
 	}
 	return (n);
 }
